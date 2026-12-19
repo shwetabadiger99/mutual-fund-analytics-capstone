@@ -1,13 +1,3 @@
-"""
-Day 1 - Live NAV fetch from mfapi.in
-
-Part A: GET https://api.mfapi.in/mf/125497 (HDFC Top 100 Direct), parse the JSON
-        and save the full NAV history as a raw CSV.
-Part B: Fetch the 5 key schemes (SBI, ICICI, Nippon, Axis, Kotak) and save a
-        combined raw CSV (full history) plus a one-row-per-scheme latest snapshot.
-
-Run:  python live_nav_fetch.py
-"""
 import time
 from pathlib import Path
 
@@ -30,7 +20,6 @@ KEY_SCHEMES = {
 
 
 def fetch_scheme(code: int, retries: int = 3, timeout: int = 30):
-    """Return (meta dict, NAV DataFrame) for one scheme, or (None, None) on failure."""
     url = f"{BASE_URL}/{code}"
     for attempt in range(1, retries + 1):
         try:
@@ -41,7 +30,7 @@ def fetch_scheme(code: int, retries: int = 3, timeout: int = 30):
                 print(f"  [{code}] API returned no data: status={payload.get('status')}")
                 return None, None
 
-            df = pd.DataFrame(payload["data"])           # columns: date, nav (both strings)
+            df = pd.DataFrame(payload["data"])
             df["date"] = pd.to_datetime(df["date"], format="%d-%m-%Y")
             df["nav"] = pd.to_numeric(df["nav"], errors="coerce")
             df = df.dropna(subset=["nav"]).sort_values("date").reset_index(drop=True)
@@ -68,7 +57,7 @@ def main() -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     master_names = load_master_names()
 
-    # ---- Part A: HDFC Top 100 Direct ----------------------------------------
+
     print(f"Part A: fetching {HDFC_TOP100_CODE} (HDFC Top 100 Direct)")
     meta, hdfc = fetch_scheme(HDFC_TOP100_CODE)
     if hdfc is not None:
@@ -79,7 +68,7 @@ def main() -> None:
         print(f"  Latest NAV: {hdfc['nav'].iloc[-1]} on {hdfc['date'].iloc[-1].date()}")
         print(f"  Saved -> {out}")
 
-    # ---- Part B: 5 key schemes ---------------------------------------------
+
     print("\nPart B: fetching 5 key schemes")
     frames, latest = [], []
     for code, label in KEY_SCHEMES.items():
@@ -98,11 +87,11 @@ def main() -> None:
             "nav_date": last["date"].date(),
         })
         print(f"  [{code}] {label}: {len(df):,} rows, latest NAV {last['nav']} ({last['date'].date()})")
-        # Warn if the live API name differs from the name in fund_master
+
         if master_names.get(code) and label.split()[0].lower() not in str(last["scheme_name"]).lower():
             print(f"     WARNING: API name '{last['scheme_name']}' differs from fund_master "
                   f"'{master_names[code]}' - check the AMFI code")
-        time.sleep(0.5)  # be polite to the free API
+        time.sleep(0.5)
 
     if frames:
         history_file = RAW_DIR / "live_nav_key_schemes_history.csv"
