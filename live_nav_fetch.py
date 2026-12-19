@@ -1,13 +1,3 @@
-"""
-Day 1 - Live NAV fetch from mfapi.in
-
-Part A: GET https://api.mfapi.in/mf/125497 (HDFC Top 100 Direct), parse the JSON
-        and save the full NAV history as a raw CSV.
-Part B: Fetch the 5 key schemes (SBI, ICICI, Nippon, Axis, Kotak) and save a
-        combined raw CSV (full history) plus a one-row-per-scheme latest snapshot.
-
-Run:  python live_nav_fetch.py
-"""
 import time
 from pathlib import Path
 
