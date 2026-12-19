@@ -1,15 +1,4 @@
-"""
-Day 1 - Data Ingestion (ETL: Extract)
 
-1. Loads all 10 provided CSV datasets and prints .shape, .dtypes, .head().
-2. Flags anomalies in the data.
-3. Explores fund_master (fund houses, categories, sub-categories, risk grades,
-   AMFI scheme-code structure).
-4. Validates every AMFI code in fund_master against nav_history.
-5. Writes a short data-quality summary to reports/day1_data_quality_summary.md
-
-Run:  python data_ingestion.py
-"""
 from pathlib import Path
 
 import pandas as pd
