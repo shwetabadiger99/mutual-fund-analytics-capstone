@@ -1,30 +1,37 @@
 # Mutual Fund Analytics Capstone
 
-## Day 1 - Project Setup + Data Ingestion (ETL)
-
-### Folder structure
+## Folder structure
 ```
 Capstone_project/
 ├── data/
-│   ├── raw/            # 10 provided CSVs + live NAV CSVs from mfapi.in
-│   └── processed/      # cleaned data (Day 2)
+│   ├── raw/                 10 provided CSVs + live NAV CSVs
+│   └── processed/           10 cleaned CSVs
 ├── notebooks/
 ├── sql/
+│   ├── schema.sql           star schema CREATE TABLE statements
+│   └── queries.sql          10 analytical queries
 ├── dashboard/
-├── reports/            # day1_data_quality_summary.md
-├── data_ingestion.py   # loads the 10 CSVs, anomalies, fund master, AMFI validation
-├── live_nav_fetch.py   # live NAV from mfapi.in
+├── reports/                 data quality + cleaning reports
+├── data_ingestion.py        Day 1: load and validate raw data
+├── live_nav_fetch.py        Day 1: live NAV from mfapi.in
+├── data_cleaning.py         Day 2: clean all 10 datasets
+├── load_to_sqlite.py        Day 2: build bluestock_mf.db and verify row counts
+├── run_queries.py           Day 2: run queries.sql and print results
+├── build_data_dictionary.py Day 2: generate data_dictionary.md
+├── bluestock_mf.db
+├── data_dictionary.md
 └── requirements.txt
 ```
 
-### Run
+## Run
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 python data_ingestion.py
-python live_nav_fetch.py        # needs internet
+python live_nav_fetch.py
+python data_cleaning.py
+python load_to_sqlite.py
+python run_queries.py
+python build_data_dictionary.py
 ```
-
-### Day 1 result
-- 10 datasets loaded; all 40 `fund_master` AMFI codes exist in `nav_history`.
-- Anomalies are listed in `reports/day1_data_quality_summary.md`.
