@@ -7,11 +7,13 @@ Capstone_project/
 │   ├── raw/                 10 provided CSVs + live NAV CSVs
 │   └── processed/           10 cleaned CSVs
 ├── notebooks/
+│   └── EDA_Analysis.ipynb   Day 3: 17 charts + 10 key findings
 ├── sql/
 │   ├── schema.sql           star schema CREATE TABLE statements
 │   └── queries.sql          10 analytical queries
 ├── dashboard/
-├── reports/                 data quality + cleaning reports
+├── reports/
+│   └── charts/              17 exported PNG charts
 ├── data_ingestion.py        Day 1: load and validate raw data
 ├── live_nav_fetch.py        Day 1: live NAV from mfapi.in
 ├── data_cleaning.py         Day 2: clean all 10 datasets
@@ -34,4 +36,5 @@ python data_cleaning.py
 python load_to_sqlite.py
 python run_queries.py
 python build_data_dictionary.py
+jupyter notebook notebooks/EDA_Analysis.ipynb
 ```
