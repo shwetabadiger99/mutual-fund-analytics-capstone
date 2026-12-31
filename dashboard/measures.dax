@@ -1,0 +1,60 @@
+AUM (L Cr) = SUM(fact_aum[aum_lakh_crore])
+
+Latest AUM (L Cr) =
+VAR LastDate = MAX(fact_aum[date])
+RETURN CALCULATE(SUM(fact_aum[aum_lakh_crore]), fact_aum[date] = LastDate)
+
+Latest AUM Label = "₹" & FORMAT([Latest AUM (L Cr)], "0.00") & "L Cr"
+
+Latest SIP Inflow (Cr) =
+VAR LastDate = MAX(fact_sip_inflows[date])
+RETURN CALCULATE(SUM(fact_sip_inflows[sip_inflow_crore]), fact_sip_inflows[date] = LastDate)
+
+Latest SIP Label = "₹" & FORMAT([Latest SIP Inflow (Cr)], "#,##0") & " Cr"
+
+Latest Folios (Cr) =
+VAR LastDate = MAX(fact_folio_count[date])
+RETURN CALCULATE(SUM(fact_folio_count[total_folios_crore]), fact_folio_count[date] = LastDate)
+
+Latest Folios Label = FORMAT([Latest Folios (Cr)], "0.00") & " Cr"
+
+Scheme Count =
+VAR LastDate = MAX(fact_aum[date])
+RETURN CALCULATE(SUM(fact_aum[num_schemes]), fact_aum[date] = LastDate)
+
+Avg 3Y Return % = AVERAGE(fact_performance[return_3yr_pct])
+
+Avg Std Dev % = AVERAGE(fact_performance[std_dev_ann_pct])
+
+Avg Sharpe = AVERAGE(fact_performance[sharpe_ratio])
+
+Fund AUM (Cr) = SUM(fact_performance[aum_crore])
+
+Latest NAV =
+VAR LastDate = MAX(fact_nav[date])
+RETURN CALCULATE(MAX(fact_nav[nav]), fact_nav[date] = LastDate)
+
+NAV Return % =
+VAR FirstDate = MIN(fact_nav[date])
+VAR LastDate = MAX(fact_nav[date])
+VAR NavFirst = CALCULATE(MAX(fact_nav[nav]), fact_nav[date] = FirstDate)
+VAR NavLast = CALCULATE(MAX(fact_nav[nav]), fact_nav[date] = LastDate)
+RETURN IF(HASONEVALUE(dim_fund[amfi_code]), DIVIDE(NavLast - NavFirst, NavFirst), BLANK())
+
+Fund NAV Rebased = AVERAGE(fact_nav_vs_benchmark[nav_rebased])
+
+Benchmark Rebased = AVERAGE(fact_nav_vs_benchmark[benchmark_rebased])
+
+Transaction Amount (Cr) = DIVIDE(SUM(fact_transactions[amount_inr]), 10000000)
+
+Transaction Count = COUNTROWS(fact_transactions)
+
+Unique Investors = DISTINCTCOUNT(fact_transactions[investor_id])
+
+Avg SIP Amount = CALCULATE(AVERAGE(fact_transactions[amount_inr]), fact_transactions[transaction_type] = "SIP")
+
+SIP Inflow (Cr) = SUM(sip_vs_nifty_monthly[sip_inflow_crore])
+
+Nifty 50 (Month End) = AVERAGE(sip_vs_nifty_monthly[nifty50_month_end])
+
+Net Inflow (Cr) = SUM(fact_category_inflows[net_inflow_crore])

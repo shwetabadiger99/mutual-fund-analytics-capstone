@@ -12,7 +12,7 @@ Capstone_project/
 ├── sql/
 │   ├── schema.sql           star schema CREATE TABLE statements
 │   └── queries.sql          10 analytical queries
-├── dashboard/
+├── dashboard/               Day 5: Power BI kit (data, theme, DAX, guide)
 ├── reports/
 │   ├── charts/              exported PNG charts
 │   └── var_cvar_report.csv  Day 4: VaR and CVaR for all 40 schemes
